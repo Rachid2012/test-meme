@@ -1,0 +1,56 @@
+.feed-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.feed-title {
+  text-align: center;
+  color: #ffffff;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #ffffff 0%, #ff6b35 50%, #ff8c42 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.loading,
+.error,
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(20, 20, 20, 0.9);
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.2rem;
+  border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.error {
+  color: #ff6b6b;
+}
+
+@media (max-width: 768px) {
+  .feed-container {
+    padding: 1rem;
+  }
+
+  .feed-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .meme-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+

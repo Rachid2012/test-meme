@@ -1,0 +1,58 @@
+.meme-canvas-container {
+  background: rgba(20, 20, 20, 0.9);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 107, 53, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  border: 1px solid rgba(255, 107, 53, 0.1);
+  position: relative;
+}
+
+.meme-canvas-container::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.3) 0%, rgba(255, 140, 66, 0.2) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.meme-canvas {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid rgba(255, 107, 53, 0.3);
+  border-radius: 15px;
+  cursor: grab;
+  display: block;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(255, 107, 53, 0.1);
+  transition: all 0.3s ease;
+  background: #000000;
+}
+
+.meme-canvas:hover {
+  border-color: rgba(255, 107, 53, 0.5);
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 107, 53, 0.2);
+  transform: scale(1.01);
+}
+
+.meme-canvas:active {
+  cursor: grabbing;
+  transform: scale(0.99);
+}
+

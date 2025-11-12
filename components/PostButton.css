@@ -1,0 +1,67 @@
+.post-button {
+  width: 100%;
+  padding: 18px 25px;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa366 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 
+    0 4px 15px rgba(255, 107, 53, 0.4),
+    0 0 20px rgba(255, 107, 53, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.post-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.post-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 25px rgba(255, 107, 53, 0.5),
+    0 0 35px rgba(255, 140, 66, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, #ff8c42 0%, #ffa366 50%, #ffb380 100%);
+}
+
+.post-button:hover:not(:disabled)::before {
+  width: 300px;
+  height: 300px;
+}
+
+.post-button:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.post-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.post-icon {
+  font-size: 1.4rem;
+  position: relative;
+  z-index: 1;
+}
+
